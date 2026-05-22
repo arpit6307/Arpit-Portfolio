@@ -1,0 +1,232 @@
+/* ==========================================================================
+   GLOBAL STYLES & LUXURY BLACK, GOLD & WHITE VARIABLE MAP
+   ========================================================================== */
+:root {
+  --bg-primary: #050508;       /* Deep Luxury Solid Black */
+  --bg-surface: rgba(255, 255, 255, 0.02);
+  --border-glass: rgba(212, 175, 55, 0.12); /* Light Golden Glass Border */
+  --text-main: #f8f9fa;         /* Pure Soft White Text */
+  --text-muted: #a0aec0;
+  --accent-color: #d4af37;     /* Metallic Premium Gold Accent */
+  --accent-glow: rgba(212, 175, 55, 0.25);
+  --accent-gradient: linear-gradient(90deg, #d4af37 0%, #aa7c11 100%); /* Gold Gradient */
+}
+
+/* 🌙 DARK MODE SPECIFIC STRUCTURAL OVERRIDES (DEFAULT PREMIUM STATE) */
+body.dark {
+  background-color: #050508 !important;
+  color: #f8f9fa !important;
+}
+
+/* ☀️ LUXURY LIGHT MODE METRIC MAP OVERRIDES */
+body:not(.dark) {
+  --bg-primary: #fbf9f5;       /* Premium Creamish White Background */
+  --bg-surface: rgba(0, 0, 0, 0.02);
+  --border-glass: rgba(170, 124, 17, 0.15);
+  --text-main: #111622;         /* Dark Obsidian Text */
+  --text-muted: #5a6578;
+  --accent-color: #aa7c11;     /* Deep Metallic Gold for High Contrast Visibility */
+  --accent-glow: rgba(170, 124, 17, 0.15);
+  background-color: #fbf9f5 !important;
+  color: #111622 !important;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s linear;
+}
+
+/* Dynamic Text Color Synchronizations during light mode active loops */
+body:not(.dark) .navbar-brand,
+body:not(.dark) .nav-link,
+body:not(.dark) h1,
+body:not(.dark) h2,
+body:not(.dark) h3,
+body:not(.dark) h4,
+body:not(.dark) h5,
+body:not(.dark) td,
+body:not(.dark) .navbar-brand span:first-child {
+  color: #111622 !important;
+}
+
+/* ==========================================================================
+   UNIVERSAL GLASSMORPHISM UTILITY CLASS
+   ========================================================================== */
+.glass-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--accent-color);
+  box-shadow: 0 12px 40px 0 var(--accent-glow);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ==========================================================================
+   YOUTUBE-STYLE SKELETON SHIMMER LOADING EFFECT
+   ========================================================================== */
+.skeleton-box {
+  background: rgba(255, 255, 255, 0.03);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(212, 175, 55, 0.08) 40px,
+    rgba(255, 255, 255, 0.03) 80px
+  );
+  background-size: 600px 100%;
+  animation: shimmerAnimation 1.6s infinite linear;
+  border-radius: 8px;
+  display: inline-block;
+  width: 100%;
+}
+
+@keyframes shimmerAnimation {
+  0% { background-position: -200px 0; }
+  100% { background-position: 400px 0; }
+}
+
+/* ==========================================================================
+   COMPONENTS UTILITIES & INPUT OVERRIDES
+   ========================================================================== */
+.form-control, .form-select {
+  background-color: rgba(255, 255, 255, 0.01) !important;
+  border: 1px solid var(--border-glass) !important;
+  color: var(--text-main) !important;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 15px var(--accent-glow) !important;
+  outline: none;
+}
+
+.btn-outline-glass {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-muted);
+  border: 1px solid var(--border-glass);
+  transition: all 0.3s ease;
+}
+
+.btn-cyan-active {
+  background: var(--accent-gradient);
+  color: #050508 !important; /* Invert text to solid black inside active gold pills */
+  border: none;
+  font-weight: 700;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.spin {
+  display: inline-block;
+  animation: spin 1s infinite linear;
+}
+
+/* Custom Luxury Webkit Scrollbar Configuration */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.2); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-color); box-shadow: 0 0 10px var(--accent-color); }
+
+/* ==========================================================================
+   NATE DONATO THEME TOGGLE VECTOR ALIGNMENTS ( Navbar Inclusions )
+   ========================================================================== */
+.outerBorder {
+  width: 176px;
+  height: 66px;
+  border-radius: 33px;
+  padding: 3px;
+  background: linear-gradient(170deg, #020024 0%, #e6e6e6 41%, #e6e6e6 69%, #ffffff 100%);
+  transition: all 0.5s ease;
+}
+.outer-active {
+  background: linear-gradient(170deg, #020024 0%, #373737 41%, #434343 69%, #ffffff 100%) !important;
+}
+
+.toggle-outer {
+  cursor: pointer;
+  width: 170px;
+  height: 60px;
+  border-radius: 30px;
+  background: #aa7c11; /* Gold base tracking when day mode is active */
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+.toggle-outer:before {
+  z-index: 50; content: ""; position: absolute; top: 0; left: 0; right: 0; width: 100%; height: 100%;
+  border-radius: 30px; box-shadow: 1px 2px 4px 0px #000000 inset;
+}
+.outer-active .toggle-outer { background: #101010; }
+
+#center { position: absolute; left: 12px; top: 5px; height: 50px; width: 50px; }
+
+.toggle-inner {
+  position: absolute; z-index: 20; height: 100%; width: 100%; background: #fdf6cc; border-radius: 100%;
+  transition: all 0.5s cubic-bezier(0.11, 0.71, 0.74, 1.15);
+  box-shadow: 1px 3px 4px 0px rgba(255, 255, 255, 0.96) inset, 2px 4px 11px -5px #000000;
+}
+.toggle-active {
+  background: #d4af37; /* Metallic Gold Moon sphere inside active dark node grid */
+  transform: translate(96px);
+  box-shadow: 2px 3px 4px 0px rgba(255, 255, 255, 0.5) inset, 2px 4px 11px -5px #000000;
+}
+
+.spot1, .spot2, .spot3 { opacity: 0; transition: background 0.3s; }
+.toggle-active .spot1 { position: absolute; top: 20px; left: 8px; border-radius: 100%; width: 17px; height: 17px; background: #aa7c11; opacity: 0.4; }
+.toggle-active .spot2 { position: absolute; top: 10px; left: 21px; border-radius: 100%; width: 9px; height: 9px; background: #aa7c11; opacity: 0.4; }
+.toggle-active .spot3 { position: absolute; top: 29px; left: 31px; border-radius: 100%; width: 10px; height: 10px; background: #aa7c11; opacity: 0.4; }
+
+.clouds { position: absolute; top: 6px; left: 6px; z-index: 10; transition: all 0.5s ease 0.1s; }
+.clouds-active { transform: translate(0, 100%); }
+
+.stars { transform: translate(0, -110%); position: absolute; top: 6px; left: 6px; z-index: 10; transition: all 0.5s ease 0s; }
+.outer-active .stars { transform: translate(0, -4px); transition: all 0.5s ease 0.1s; }
+
+.halo1, .halo2, .halo3 { position: absolute; border-radius: 50%; background: rgba(212, 175, 55, 0.05); transition: all 0.5s ease; }
+.halo1 { z-index: 4; top: -15px; left: -15px; width: 80px; height: 80px; }
+.halo2 { z-index: 3; top: -30px; left: -30px; width: 110px; height: 110px; }
+.halo3 { z-index: 2; top: -45px; left: -45px; width: 140px; height: 140px; }
+.outer-active .halo1, .outer-active .halo2, .outer-active .halo3 { transform: translate(96px); }
+
+/* ==========================================================================
+   STRICT RESPONSIVE RE-ALIGNMENT BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 576px) {
+  .navbar { width: 95% !important; top: 10px !important; }
+  h1.display-4 { font-size: 2rem !important; }
+  .theme-toggle-wrapper { transform: scale(0.40) !important; margin-right: -20px !important; }
+  .container { padding-left: 15px !important; padding-right: 15px !important; }
+  section { padding-top: 50px !important; padding-bottom: 50px !important; }
+  .position-relative[style*="width: 320px"] { width: 240px !important; height: 320px !important; }
+  div[style*="bottom: 40px"] { bottom: 15px !important; right: 15px !important; width: 44px !important; height: 44px !important; }
+  svg[width="60"] { width: 44px !important; height: 44px !important; }
+}
+
+@media (min-width: 577px) and (max-width: 992px) {
+  .navbar { width: 92% !important; }
+  h1.display-4 { font-size: 2.7rem !important; }
+  section { padding-top: 70px !important; padding-bottom: 70px !important; }
+  .theme-toggle-wrapper { transform: scale(0.44) !important; }
+}
+
+@media (hover: none) {
+  .glass-card:hover { border-color: var(--border-glass); box-shadow: none; background: var(--bg-surface); }
+}
